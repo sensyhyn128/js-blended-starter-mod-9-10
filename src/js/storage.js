@@ -29,18 +29,34 @@ const initialOrders = [
 
 export function saveOrders(orders) {
   // Перетворіть orders на JSON-рядок і збережіть його за ключем STORAGE_KEY.
+  const json = JSON.stringify(orders);
+  localStorage.setItem(STORAGE_KEY, json);
 }
+// saveOrders(initialOrders);
 
 export function loadOrders() {
   // Отримайте дані зі сховища.
   // Якщо їх немає, поверніть [].
   // Виконайте JSON.parse() у try, а в catch поверніть [].
-  return [];
+  const data = localStorage.getItem(STORAGE_KEY);
+  if (!data) {
+    return [];
+  }
+
+  try {
+    const orders = JSON.parse(data);
+    return orders;
+  } catch {
+    console.log('Дані не вдалось розпарсити');
+    return [];
+  }
 }
 
 let savedOrders = [];
-
 // Запишіть у savedOrders результат loadOrders().
+saveOrders = loadOrders();
 // Якщо масив порожній, створіть копію initialOrders і збережіть її.
-
+if (saveOrders.length === 0) {
+  saveOrders = [...initialOrders];
+}
 export let orders = savedOrders;
