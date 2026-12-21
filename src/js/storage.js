@@ -54,9 +54,9 @@ export function loadOrders() {
 
 let savedOrders = [];
 // Запишіть у savedOrders результат loadOrders().
-saveOrders = loadOrders();
+savedOrders = loadOrders();
 // Якщо масив порожній, створіть копію initialOrders і збережіть її.
-if (saveOrders.length === 0) {
-  saveOrders = [...initialOrders];
+if (savedOrders.length === 0) {
+  savedOrders = [...initialOrders];
 }
 export let orders = savedOrders;
