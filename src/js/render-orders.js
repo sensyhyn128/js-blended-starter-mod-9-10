@@ -1,7 +1,7 @@
 import { orders } from './storage.js';
 
 const ordersList = document.querySelector('.js-orders');
-console.log(orders);
+
 
 export function renderOrders(orders) {
   // Створіть картки через map() і join('').
