@@ -7,7 +7,7 @@ export function renderOrders(orders) {
   // Створіть картки через map() і join('').
   // Додайте disabled кнопкам, якщо status !== 'new'.
   // Запишіть розмітку в ordersList.innerHTML.
-  const arr = orders
+  const markup = orders
     .map(({ id, customer, product, quantity, status }) => {
       return `
     <li class="order-card">
@@ -20,7 +20,7 @@ export function renderOrders(orders) {
 `;
     })
     .join('');
-  ordersList.innerHTML = arr;
+  ordersList.innerHTML = markup;
 }
 renderOrders(orders);
 // Викличте renderOrders() для масиву orders.
