@@ -29,7 +29,7 @@ export function setupOrderCheck(orders) {
     // Вимкніть кнопку та викличте checkOrder(order).+
     event.target.disabled = true;
     const order = orders.find(({ id }) => id === buttonID);
-    console.log(order);
+    // console.log(order);
     // console.log(checkOrder(order));
 
     // Обробіть результат через then(), catch() і finally().
@@ -43,10 +43,6 @@ export function setupOrderCheck(orders) {
       renderOrders(orders);
     });
   })
-
-
-
-
 }
 
 // Викличте setupOrderCheck() для масиву orders.
